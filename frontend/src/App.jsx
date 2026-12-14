@@ -222,7 +222,7 @@ function StudentForm({ initialData, onSave, onCancel, saving }) {
       student_class: form.student_class.trim(),
       section: form.section.trim(),
       roll_number: rollNumber,
-      contact: Number(contact),
+      contact,
     };
 
     try {

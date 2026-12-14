@@ -66,7 +66,7 @@ class StudentCreate(BaseModel):
     student_class: str = Field(default="1", pattern=r"^(?:[1-9]|10)$")
     section: str = Field(default="A", min_length=1, max_length=10)
     roll_number: int = Field(ge=1, le=50)
-    contact: int = Field(strict=True, ge=1_000_000_000, le=9_999_999_999)
+    contact: str = Field(strict=True, pattern=r"^\d{10}$")
 
     @field_validator("name")
     @classmethod
@@ -88,7 +88,7 @@ class StudentUpdate(BaseModel):
     student_class: str = Field(default="1", pattern=r"^(?:[1-9]|10)$")
     section: str = Field(default="A", min_length=1, max_length=10)
     roll_number: int = Field(ge=1, le=50)
-    contact: int = Field(strict=True, ge=1_000_000_000, le=9_999_999_999)
+    contact: str = Field(strict=True, pattern=r"^\d{10}$")
 
     @field_validator("name")
     @classmethod
